@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  miniproxy:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: miniproxy:latest
+    container_name: miniproxy
+    restart: unless-stopped
+    environment:
+      MINIPROXY_LISTEN_ADDRESS: 0.0.0.0
+      MINIPROXY_LISTEN_PORT: 8080
+      MINIPROXY_REMOTE_ADDRESS: 10.10.0.20
+      MINIPROXY_REMOTE_PORT: 9000
+      MINIPROXY_ALLOW_ADDRESS: 172.17.0.1
+    ports:
+      - "127.0.0.1:8080:8080"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=16m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    pids_limit: 64
+    mem_limit: 128m
+    cpus: 0.50
